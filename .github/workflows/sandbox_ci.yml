@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Sandbox CI checks
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+jobs:
+  build-main:
+    name: Build main
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Sandbox Build main PASS"
+
+  code-quality:
+    name: Check code quality
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q pytest pyyaml
+          python -m pytest -q tests/ci/test_auto_release.py

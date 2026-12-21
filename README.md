@@ -1,0 +1,6 @@
+# auto-release-sandbox
+
+Isolated public sandbox repository for testing the automated RC & Stable release workflow (`auto_release.yml`).
+
+- `publish.yml` is a **safe no-op stub** (never publishes to PyPI or Docker Hub).
+- All real PRs stay on `travisVux/LMCache` / `LMCache/LMCache`.

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Build and Publish (SANDBOX STUB)
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  stub-publish:
+    name: Sandbox publish stub (NO PyPI/Docker)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Echo release metadata
+        run: |
+          echo "SANDBOX STUB: Would publish tag=${{ github.event.release.tag_name }} sha=${{ github.sha }}"
