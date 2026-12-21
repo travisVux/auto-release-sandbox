@@ -4,3 +4,5 @@ Isolated public sandbox repository for testing the automated RC & Stable release
 
 - `publish.yml` is a **safe no-op stub** (never publishes to PyPI or Docker Hub).
 - All real PRs stay on `travisVux/LMCache` / `LMCache/LMCache`.
+
+- Sandbox change after v0.5.9 to trigger v0.5.10rc1.
