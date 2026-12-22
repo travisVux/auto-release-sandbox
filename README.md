@@ -8,3 +8,5 @@ Isolated public sandbox repository for testing the automated RC & Stable release
 - Sandbox change after v0.5.9 to trigger v0.5.10rc1.
 
 - Round 2 sandbox test commit (2026-12-22 10:17).
+
+- Round 5 sandbox test commit (86fbb850c).

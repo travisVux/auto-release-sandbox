@@ -2,14 +2,37 @@
 name: Build and Publish (SANDBOX STUB)
 
 on:
+  push:
+    branches:
+      - dev
   release:
-    types: [published]
+    types:
+      - published
 
 jobs:
-  stub-publish:
-    name: Sandbox publish stub (NO PyPI/Docker)
+  detect-changes:
+    name: Detect changes
     runs-on: ubuntu-24.04
     steps:
-      - name: Echo release metadata
-        run: |
-          echo "SANDBOX STUB: Would publish tag=${{ github.event.release.tag_name }} sha=${{ github.sha }}"
+      - run: echo "SANDBOX Detect changes PASS"
+
+  build-main:
+    name: Build main / Build artifacts (amd64)
+    needs: [detect-changes]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "SANDBOX Build main / Build artifacts (amd64) PASS"
+
+  code-quality:
+    name: Run code quality checks / Check code quality
+    needs: [detect-changes]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q pytest pyyaml
+          python -m pytest -q tests/ci/test_auto_release.py
