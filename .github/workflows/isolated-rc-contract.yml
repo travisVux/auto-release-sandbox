@@ -1,0 +1,22 @@
+name: Isolated RC gate validation
+on:
+  push:
+    branches:
+      - validation/rc-gate-r3-20261223
+permissions:
+  contents: read
+jobs:
+  mock-release-contract:
+    name: Mock release contract (no writes)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout validation commit
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - name: Verify exact tested tree and run isolated contract cases
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum --check fixture-sha256.txt
+          env -i PATH=/usr/bin:/bin python3 -I -B test_rc_contract.py

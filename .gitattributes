@@ -1,0 +1,4 @@
+fixtures/** -text
+.github/workflows/** text eol=lf
+fixture-sha256.txt text eol=lf
+test_rc_contract.py text eol=lf
