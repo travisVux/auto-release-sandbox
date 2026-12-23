@@ -10,3 +10,5 @@ Isolated public sandbox repository for testing the automated RC & Stable release
 - Round 2 sandbox test commit (2026-12-22 10:17).
 
 - Round 5 sandbox test commit (86fbb850c).
+
+- Minimal v1 sandbox E2E test commit (d9e21c6db).

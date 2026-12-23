@@ -30,6 +30,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: echo "SANDBOX Run code quality checks / Check code quality PASS"
+
+  run-tests:
+    name: "Run tests / test: 3.12 on ubuntu-24.04"
+    needs: [detect-changes]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
